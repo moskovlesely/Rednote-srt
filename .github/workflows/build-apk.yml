@@ -16,6 +16,7 @@ jobs:
           UmVkTm90ZVNSVCIKaW5jbHVkZSAnOmFwcCcK
           B64EOF
           base64 -d android/settings.gradle.b64 > android/settings.gradle
+          rm android/settings.gradle.b64
           mkdir -p $(dirname android/build.gradle)
           cat > android/build.gradle.b64 <<'B64EOF'
           Ly8gVG9wLWxldmVsIGJ1aWxkIGZpbGUKcGx1Z2lucyB7CiAgICBpZCAnY29tLmFuZHJvaWQuYXBwbGljYXRpb24nIHZlcnNpb24g
@@ -23,11 +24,13 @@ jobs:
           YXBwbHkgZmFsc2UKfQo=
           B64EOF
           base64 -d android/build.gradle.b64 > android/build.gradle
+          rm android/build.gradle.b64
           mkdir -p $(dirname android/gradle.properties)
           cat > android/gradle.properties.b64 <<'B64EOF'
           YW5kcm9pZC51c2VBbmRyb2lkWD10cnVlCmtvdGxpbi5jb2RlLnN0eWxlPW9mZmljaWFsCg==
           B64EOF
           base64 -d android/gradle.properties.b64 > android/gradle.properties
+          rm android/gradle.properties.b64
           mkdir -p $(dirname android/app/build.gradle)
           cat > android/app/build.gradle.b64 <<'B64EOF'
           cGx1Z2lucyB7CiAgICBpZCAnY29tLmFuZHJvaWQuYXBwbGljYXRpb24nCiAgICBpZCAnb3JnLmpldGJyYWlucy5rb3RsaW4uYW5k
@@ -43,6 +46,7 @@ jobs:
           bGluOmtvdGxpbi1zdGRsaWI6Mi4wLjIwJwp9Cg==
           B64EOF
           base64 -d android/app/build.gradle.b64 > android/app/build.gradle
+          rm android/app/build.gradle.b64
           mkdir -p $(dirname android/app/src/main/AndroidManifest.xml)
           cat > android/app/src/main/AndroidManifest.xml.b64 <<'B64EOF'
           PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hl
@@ -62,12 +66,14 @@ jobs:
           ICAgICAgICA8L2FjdGl2aXR5PgogICAgPC9hcHBsaWNhdGlvbj4KCjwvbWFuaWZlc3Q+Cg==
           B64EOF
           base64 -d android/app/src/main/AndroidManifest.xml.b64 > android/app/src/main/AndroidManifest.xml
+          rm android/app/src/main/AndroidManifest.xml.b64
           mkdir -p $(dirname android/app/src/main/res/values/strings.xml)
           cat > android/app/src/main/res/values/strings.xml.b64 <<'B64EOF'
           PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxzdHJpbmcgbmFtZT0iYXBwX25h
           bWUiPlJlZE5vdGUgU1JUPC9zdHJpbmc+CjwvcmVzb3VyY2VzPgo=
           B64EOF
           base64 -d android/app/src/main/res/values/strings.xml.b64 > android/app/src/main/res/values/strings.xml
+          rm android/app/src/main/res/values/strings.xml.b64
           mkdir -p $(dirname android/app/src/main/java/com/ai/rednotesrt/MainActivity.kt)
           cat > android/app/src/main/java/com/ai/rednotesrt/MainActivity.kt.b64 <<'B64EOF'
           cGFja2FnZSBjb20uYWkucmVkbm90ZXNydAoKaW1wb3J0IGFuZHJvaWQuYXBwLkFjdGl2aXR5Cmlt
@@ -368,6 +374,7 @@ jobs:
           ZWF0ZUNob29zZXIoaW50ZW50LCB0aXRsZSkpCiAgICB9Cn0K
           B64EOF
           base64 -d android/app/src/main/java/com/ai/rednotesrt/MainActivity.kt.b64 > android/app/src/main/java/com/ai/rednotesrt/MainActivity.kt
+          rm android/app/src/main/java/com/ai/rednotesrt/MainActivity.kt.b64
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
